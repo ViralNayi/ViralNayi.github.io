@@ -358,6 +358,12 @@ if (typingText) {
 }
 
 // Download Resume functionality
+const resumeQrImage = document.querySelector('.id-qr-image');
+if (resumeQrImage) {
+    const resumeUrl = new URL('assets/resume.pdf', window.location.href).href;
+    resumeQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(resumeUrl)}&color=0d9488&bgcolor=ffffff`;
+}
+
 const downloadResumeBtn = document.getElementById('downloadResumeBtn');
 if (downloadResumeBtn) {
     downloadResumeBtn.addEventListener('click', function (e) {
